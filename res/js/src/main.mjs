@@ -171,7 +171,8 @@ async function handleFile(file) {
   let skipped
   try {
     ;({ entries, skipped } = entriesFromZip(bytes))
-  } catch {
+  } catch (error) {
+    console.error(error)
     showError("Could not read this file as a zip.")
     return
   }

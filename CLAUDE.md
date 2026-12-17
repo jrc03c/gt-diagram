@@ -13,6 +13,7 @@ Static, client-side site: drop a GuidedTrack "Package code" zip, get a Mermaid f
 ## Facts that are easy to get wrong
 
 - GuidedTrack zips store UTF-8 names without the UTF-8 flag; `fixZipName` in `zip-entries.mjs` repairs fflate's Latin-1 decoding. A `/` in a program name is U+2215 in the file name.
+- Newer GuidedTrack zips put entry sizes in Zip64 extra fields (32-bit size fields are `0xFFFFFFFF`) with no Zip64 end record. fflate below 0.8.4 ignores those extras and tries to allocate 4 GiB per entry, which Chrome refuses and Firefox / Node tolerate, so a zip bug can pass `node --test` and still fail in Chrome.
 - Mermaid 12.2 renders `#quot;`-style entity codes as garbage; labels use HTML entities (`&quot;`, `&lt;`, `&gt;`, `&amp;`) instead.
 - Mermaid output must stay deterministic (ids in code-point order of name, nodes before edges) because tests compare exact strings.
 - Mermaid's default SVG sizing shrinks big graphs to the container width; `sizeDiagram` in `main.mjs` switches to natural size when "Fit to width" (on by default) is unticked.

@@ -80,3 +80,80 @@ test("entriesFromZip strips a leading byte-order mark from file text", () => {
 test("entriesFromZip throws on data that is not a zip", () => {
   assert.throws(() => entriesFromZip(strToU8("this is not a zip file")))
 })
+
+// A zip whose entries carry their sizes in a Zip64 extra field (the 32-bit
+// size fields hold 0xFFFFFFFF) but which has no Zip64 end-of-central-directory
+// record. rubyzip 3 writes small archives this way, and so does GuidedTrack.
+function zip64ExtraZip(files) {
+  const u16 = n => [n & 0xff, n >>> 8]
+  const u32 = n => [...u16(n & 0xffff), ...u16(n >>> 16)]
+  const u64 = n => [...u32(n), ...u32(0)]
+  const locals = []
+  const central = []
+  let offset = 0
+
+  for (const [name, text] of Object.entries(files)) {
+    const nameBytes = strToU8(name)
+    const data = strToU8(text)
+    const extra = [
+      ...u16(1),
+      ...u16(16),
+      ...u64(data.length),
+      ...u64(data.length),
+    ]
+    const common = [
+      ...u16(45), // version needed
+      ...u16(0), // flags
+      ...u16(0), // method: stored
+      ...u32(0), // time and date
+      ...u32(0), // crc-32 (not checked by fflate)
+      ...u32(0xffffffff), // compressed size: see extra field
+      ...u32(0xffffffff), // uncompressed size: see extra field
+      ...u16(nameBytes.length),
+      ...u16(extra.length),
+    ]
+    const local = [
+      ...u32(0x04034b50),
+      ...common,
+      ...nameBytes,
+      ...extra,
+      ...data,
+    ]
+    central.push(
+      ...u32(0x02014b50),
+      ...u16(0x0334), // version made by
+      ...common,
+      ...u16(0), // comment length
+      ...u16(0), // disk number
+      ...u16(0), // internal attributes
+      ...u32(0), // external attributes
+      ...u32(offset),
+      ...nameBytes,
+      ...extra,
+    )
+    locals.push(...local)
+    offset += local.length
+  }
+
+  const count = Object.keys(files).length
+  return Uint8Array.from([
+    ...locals,
+    ...central,
+    ...u32(0x06054b50),
+    ...u16(0),
+    ...u16(0),
+    ...u16(count),
+    ...u16(count),
+    ...u32(central.length),
+    ...u32(offset),
+    ...u16(0),
+  ])
+}
+
+test("entriesFromZip reads sizes from Zip64 extra fields without a Zip64 end record", () => {
+  const zip = zip64ExtraZip({ "z/a": "*program: b\n", "z/b": "Hello\n" })
+  assert.deepEqual(entriesFromZip(zip).entries, [
+    { path: "z/a", text: "*program: b\n" },
+    { path: "z/b", text: "Hello\n" },
+  ])
+})
