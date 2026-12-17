@@ -50,32 +50,38 @@
           </span>
         </div>
 
-        <div id="diagram" class="diagram"></div>
+        <figure class="figure">
+          <div id="diagram" class="diagram"></div>
 
-        <ul class="legend">
-          <li>
-            <span class="swatch solid"></span>
-            program in the zip
-          </li>
-          <li>
-            <span class="swatch dashed"></span>
-            referenced, not in the zip
-          </li>
-          <li>
-            <span class="edge solid"></span>
-            <code>*program:</code>
-            call
-          </li>
-          <li>
-            <span class="edge dotted"></span>
-            <code>*switch:</code>
-            transfer
-          </li>
-        </ul>
+          <figcaption>
+            <ul class="legend">
+              <li>
+                <span class="swatch solid"></span>
+                program in the zip
+              </li>
+              <li>
+                <span class="swatch dashed"></span>
+                referenced, not in the zip
+              </li>
+              <li>
+                <span class="edge solid"></span>
+                <code>*program:</code>
+                call
+              </li>
+              <li>
+                <span class="edge dotted"></span>
+                <code>*switch:</code>
+                transfer
+              </li>
+            </ul>
+          </figcaption>
+        </figure>
 
         <section id="warnings" hidden>
           <h2>Notes</h2>
-          <ul id="warnings-list"></ul>
+          <div class="notes">
+            <ul id="warnings-list"></ul>
+          </div>
         </section>
 
         <section>
