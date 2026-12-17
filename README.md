@@ -6,8 +6,8 @@ A static web page that takes the zip of program source files produced by GuidedT
 
 Open `index.html` from any static host (or `pnpm serve` and visit `http://localhost:8000/`), drop the zip on the page, and you get:
 
-- the rendered diagram, fitted to the page width by default (untick "Fit to width" to see it at natural size in a scrollable box), with a top-to-bottom / left-to-right toggle;
-- Download SVG and Download PNG buttons (the PNG is rendered at 2x, capped at 16,000 pixels per side);
+- the rendered diagram, with a top-to-bottom / left-to-right toggle and a Size setting: fit the page width (the default), fit the window height, fit both, or actual size in a scrollable box;
+- Download SVG and Download PNG buttons (both include the legend; the PNG is rendered at 2x, capped at 16,000 pixels per side);
 - the Mermaid source, with Copy and Download buttons;
 - notes about programs that are referenced but missing from the zip, and files that were skipped.
 

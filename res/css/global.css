@@ -95,6 +95,10 @@ code {
   white-space: pre-wrap;
 }
 
+#results {
+  scroll-margin-top: 12px;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -114,6 +118,11 @@ code {
   border: 1px solid var(--border);
   border-radius: 6px 6px 0 0;
   background: #ffffff;
+}
+
+.diagram svg {
+  display: block;
+  margin: 0 auto;
 }
 
 .legend {
@@ -183,6 +192,7 @@ code {
 }
 
 .controls {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
@@ -193,10 +203,6 @@ code {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-}
-
-.controls input[type="checkbox"] {
-  margin: 0;
 }
 
 textarea {

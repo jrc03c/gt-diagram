@@ -37,8 +37,13 @@
             <button id="download-svg" type="button">Download SVG</button>
             <button id="download-png" type="button">Download PNG</button>
             <label>
-              <input id="fit" type="checkbox" checked />
-              Fit to width
+              Size
+              <select id="size">
+                <option value="width">Fit width</option>
+                <option value="height">Fit height</option>
+                <option value="window">Fit window</option>
+                <option value="actual">Actual size</option>
+              </select>
             </label>
             <label>
               Direction
